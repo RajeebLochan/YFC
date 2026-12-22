@@ -44,8 +44,13 @@ function MenuManagement() {
       ]);
       const resData = await resRes.json();
       const itemsData = await itemsRes.json();
-      setRestaurants(resData);
-      setMenuItems(itemsData);
+      // An error response (e.g. 401 after the admin session expired) is an
+      // object, not an array; storing it made `.filter` crash the page.
+      setRestaurants(Array.isArray(resData) ? resData : []);
+      setMenuItems(Array.isArray(itemsData) ? itemsData : []);
+      if (!resRes.ok || !itemsRes.ok) {
+        toast.error(itemsRes.status === 401 ? 'Session expired, please log in again' : 'Failed to load menu data');
+      }
     } catch (error) {
       console.error('Failed to load data:', error);
       toast.error('Failed to load menu data');

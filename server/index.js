@@ -408,8 +408,9 @@ app.delete('/api/orders/:id', requireAdminAuth, (req, res) => {
 // Submit order rating
 app.post('/api/orders/:orderId/rating', (req, res) => {
   const { orderId } = req.params;
-  const { rating, review, customerPhone } = req.body;
-  if (!rating || rating < 1 || rating > 5) {
+  const { review, customerPhone } = req.body;
+  const rating = Number(req.body.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     return res.status(400).json({ error: 'Rating must be between 1 and 5' });
   }
   db.run('UPDATE orders SET rating = ?, review = ? WHERE orderId = ?', [rating, review || '', orderId], function(err) {

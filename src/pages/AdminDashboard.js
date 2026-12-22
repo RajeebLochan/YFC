@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import MenuManagement from '../components/MenuManagement';
 import AdminAnalytics from '../components/AdminAnalytics';
+import { parseServerDate } from '../utils/dates';
 
 function AdminDashboard() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
@@ -127,7 +128,7 @@ function AdminDashboard() {
 
   const formatDate = (dateString) => {
     if (!dateString) return 'N/A';
-    return new Date(dateString).toLocaleString('en-IN', {
+    return parseServerDate(dateString).toLocaleString('en-IN', {
       day: '2-digit',
       month: '2-digit',
       year: 'numeric',

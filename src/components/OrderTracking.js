@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { orderService } from '../services/orderService';
 import toast from 'react-hot-toast';
+import { parseServerDate } from '../utils/dates';
 
 function OrderTracking({ onClose }) {
   const [mobileNumber, setMobileNumber] = useState('');
@@ -72,7 +73,7 @@ function OrderTracking({ onClose }) {
     }
     
     // Calculate estimated delivery time (40 minutes from order time)
-    const orderTime = new Date(order.createdAt);
+    const orderTime = parseServerDate(order.createdAt);
     const deliveryTime = new Date(orderTime.getTime() + 40 * 60000);
     const now = new Date();
     
@@ -89,7 +90,7 @@ function OrderTracking({ onClose }) {
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleString('en-IN', {
+    return parseServerDate(dateString).toLocaleString('en-IN', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
