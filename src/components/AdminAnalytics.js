@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { parseServerDate } from '../utils/dates';
 
 const API_BASE = process.env.REACT_APP_API_URL || '/api';
 
@@ -285,7 +286,7 @@ function AdminAnalytics() {
               </div>
               {r.review && <div style={styles.ratingReview}>"{r.review}"</div>}
               <div style={styles.ratingMeta}>
-                Order: #{r.orderId} • {new Date(r.createdAt).toLocaleDateString('en-IN')}
+                Order: #{r.orderId} • {parseServerDate(r.createdAt).toLocaleDateString('en-IN')}
               </div>
             </div>
           ))
